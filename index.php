@@ -39,6 +39,14 @@ try {
                 'comment'      => $_POST['comment'] ?? '',
             ]));
             break;
+        case 'update':
+            updateEntries(
+                $_POST['set_column'] ?? '',
+                trim($_POST['new_value'] ?? ''),
+                $_POST['match_column'] ?? '',
+                trim($_POST['pattern'] ?? '')
+            );
+            break;
     }
 } catch (PDOException $exception) {
     showMessage('Database error: ' . $exception->getMessage(), 'error');
