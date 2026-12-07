@@ -90,3 +90,25 @@ function renderTable(string $caption, array $rows): void
 
     echo '  </tbody>' . PHP_EOL . '</table>' . PHP_EOL;
 }
+
+function searchAll(string $term): void
+{
+    $fields = [];
+    $conditions = [];
+
+    foreach (COLUMNS as $name => $column) {
+        $fields[] = $column . ' AS ' . $name;
+        $conditions[] = $column . ' LIKE ?';
+    }
+
+    $sql = 'SELECT ' . implode(', ', $fields)
+        . ' FROM ' . JOINED_TABLES
+        . ' WHERE ' . implode(' OR ', $conditions)
+        . ' ORDER BY w.website_name, u.username';
+
+    $statement = getConnection()->prepare($sql);
+    $statement->execute(array_fill(0, count(COLUMNS), '%' . $term . '%'));
+
+    $caption = $term === '' ? 'All entries' : 'Results for "' . $term . '"';
+    renderTable($caption, $statement->fetchAll());
+}

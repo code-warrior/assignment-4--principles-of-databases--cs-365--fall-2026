@@ -24,7 +24,15 @@ $action = $_POST['action'] ?? '';
     <section id="results">
       <h2>Results</h2>
 <?php
-// Steps 6–9 add code here.
+try {
+    switch ($action) {
+        case 'search':
+            searchAll(trim($_POST['term'] ?? ''));
+            break;
+    }
+} catch (PDOException $exception) {
+    showMessage('Database error: ' . $exception->getMessage(), 'error');
+}
 ?>
     </section>
 
