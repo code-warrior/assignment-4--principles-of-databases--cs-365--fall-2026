@@ -148,3 +148,25 @@ function insertEntry(array $input): void
         throw $exception;
     }
 }
+
+function updateEntries(string $setColumn, string $newValue, string $matchColumn, string $pattern): void
+{
+    if (!isset(COLUMNS[$setColumn], COLUMNS[$matchColumn]) || $newValue === '' || $pattern === '') {
+        showMessage('Choose both columns, and enter a new value and a pattern.', 'error');
+        return;
+    }
+
+    // Passwords must be encrypted before they are stored.
+    $assignment = $setColumn === 'password'
+        ? 'p.password = AES_ENCRYPT(?, @encryption_key)'
+        : COLUMNS[$setColumn] . ' = ?';
+
+    $sql = 'UPDATE ' . JOINED_TABLES
+        . ' SET ' . $assignment
+        . ' WHERE ' . COLUMNS[$matchColumn] . ' LIKE ?';
+
+    $statement = getConnection()->prepare($sql);
+    $statement->execute([$newValue, '%' . $pattern . '%']);
+
+    showMessage($statement->rowCount() . ' row(s) updated.');
+}
