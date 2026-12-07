@@ -1,0 +1,92 @@
+<?php
+
+const COLUMNS = [
+    'website_name' => 'w.website_name',
+    'url'          => 'w.url',
+    'email'        => 'u.email',
+    'username'     => 'u.username',
+    'password'     => 'CAST(AES_DECRYPT(p.password, @encryption_key) AS CHAR)',
+    'comment'      => 'p.comment',
+    'created_at'   => 'p.created_at',
+];
+
+const LABELS = [
+    'website_name' => 'Site/App',
+    'url'          => 'URL',
+    'email'        => 'Email',
+    'username'     => 'Username',
+    'password'     => 'Password',
+    'comment'      => 'Comment',
+    'created_at'   => 'Created',
+];
+
+const JOINED_TABLES = 'password_entries AS p
+    INNER JOIN users AS u ON p.user_id = u.user_id
+    INNER JOIN websites AS w ON p.website_id = w.website_id';
+
+function getConnection(): PDO
+{
+    static $db = null;
+
+    if ($db === null) {
+        $db = new PDO(
+            'mysql:host=' . DBHOST . ';dbname=' . DBNAME . ';charset=utf8mb4',
+            DBUSER,
+            DBPASS,
+            [
+                PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            ]
+        );
+
+        $db->prepare('SET @encryption_key = ?')->execute([ENCRYPTION_KEY]);
+    }
+
+    return $db;
+}
+
+function e(?string $value): string
+{
+    return htmlspecialchars($value ?? '', ENT_QUOTES, 'UTF-8');
+}
+
+function showMessage(string $text, string $class = 'notice'): void
+{
+    echo '<p class="' . e($class) . '">' . e($text) . '</p>' . PHP_EOL;
+}
+
+function columnOptions(): void
+{
+    foreach (LABELS as $value => $label) {
+        echo '<option value="' . e($value) . '">' . e($label) . '</option>' . PHP_EOL;
+    }
+}
+
+function renderTable(string $caption, array $rows): void
+{
+    echo '<table>' . PHP_EOL;
+    echo '  <caption>' . e($caption) . '</caption>' . PHP_EOL;
+    echo '  <thead><tr>';
+
+    foreach (LABELS as $label) {
+        echo '<th>' . e($label) . '</th>';
+    }
+
+    echo '</tr></thead>' . PHP_EOL . '  <tbody>' . PHP_EOL;
+
+    if (count($rows) === 0) {
+        echo '    <tr><td colspan="' . count(LABELS) . '">No results found.</td></tr>' . PHP_EOL;
+    }
+
+    foreach ($rows as $row) {
+        echo '    <tr>';
+
+        foreach (array_keys(LABELS) as $column) {
+            echo '<td>' . e($row[$column]) . '</td>';
+        }
+
+        echo '</tr>' . PHP_EOL;
+    }
+
+    echo '  </tbody>' . PHP_EOL . '</table>' . PHP_EOL;
+}
