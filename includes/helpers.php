@@ -170,3 +170,19 @@ function updateEntries(string $setColumn, string $newValue, string $matchColumn,
 
     showMessage($statement->rowCount() . ' row(s) updated.');
 }
+
+function deleteEntries(string $matchColumn, string $pattern): void
+{
+    if (!isset(COLUMNS[$matchColumn]) || $pattern === '') {
+        showMessage('Choose a column and enter a pattern to delete.', 'error');
+        return;
+    }
+
+    $sql = 'DELETE p FROM ' . JOINED_TABLES
+        . ' WHERE ' . COLUMNS[$matchColumn] . ' LIKE ?';
+
+    $statement = getConnection()->prepare($sql);
+    $statement->execute(['%' . $pattern . '%']);
+
+    showMessage($statement->rowCount() . ' row(s) deleted.');
+}

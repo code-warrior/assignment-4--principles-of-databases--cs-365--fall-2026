@@ -47,6 +47,9 @@ try {
                 trim($_POST['pattern'] ?? '')
             );
             break;
+        case 'delete':
+            deleteEntries($_POST['match_column'] ?? '', trim($_POST['pattern'] ?? ''));
+            break;
     }
 } catch (PDOException $exception) {
     showMessage('Database error: ' . $exception->getMessage(), 'error');
