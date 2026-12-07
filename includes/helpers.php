@@ -112,3 +112,39 @@ function searchAll(string $term): void
     $caption = $term === '' ? 'All entries' : 'Results for "' . $term . '"';
     renderTable($caption, $statement->fetchAll());
 }
+
+function insertEntry(array $input): void
+{
+    $db = getConnection();
+    $db->beginTransaction();
+
+    try {
+        // If the row already exists, LAST_INSERT_ID(id) makes lastInsertId()
+        // return the existing row's id instead of creating a duplicate.
+        $statement = $db->prepare(
+            'INSERT INTO websites (website_name, url) VALUES (?, ?)
+             ON DUPLICATE KEY UPDATE website_id = LAST_INSERT_ID(website_id)'
+        );
+        $statement->execute([$input['website_name'], $input['url']]);
+        $websiteId = $db->lastInsertId();
+
+        $statement = $db->prepare(
+            'INSERT INTO users (username, email) VALUES (?, ?)
+             ON DUPLICATE KEY UPDATE user_id = LAST_INSERT_ID(user_id)'
+        );
+        $statement->execute([$input['username'], $input['email']]);
+        $userId = $db->lastInsertId();
+
+        $statement = $db->prepare(
+            'INSERT INTO password_entries (user_id, website_id, password, comment)
+             VALUES (?, ?, AES_ENCRYPT(?, @encryption_key), ?)'
+        );
+        $statement->execute([$userId, $websiteId, $input['password'], $input['comment']]);
+
+        $db->commit();
+        showMessage('Added ' . $input['username'] . ' on ' . $input['website_name'] . '.');
+    } catch (PDOException $exception) {
+        $db->rollBack();
+        throw $exception;
+    }
+}

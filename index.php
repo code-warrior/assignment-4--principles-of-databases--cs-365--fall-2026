@@ -29,6 +29,16 @@ try {
         case 'search':
             searchAll(trim($_POST['term'] ?? ''));
             break;
+        case 'insert':
+            insertEntry(array_map('trim', [
+                'website_name' => $_POST['website_name'] ?? '',
+                'url'          => $_POST['url'] ?? '',
+                'email'        => $_POST['email'] ?? '',
+                'username'     => $_POST['username'] ?? '',
+                'password'     => $_POST['password'] ?? '',
+                'comment'      => $_POST['comment'] ?? '',
+            ]));
+            break;
     }
 } catch (PDOException $exception) {
     showMessage('Database error: ' . $exception->getMessage(), 'error');
