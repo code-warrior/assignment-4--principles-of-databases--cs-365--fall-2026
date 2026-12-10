@@ -73,4 +73,3 @@ VALUES
   (1, 8, AES_ENCRYPT('SamplePass08!', @encryption_key), 'Dropbox account', '2026-06-20 12:00:00'),
   (1, 9, AES_ENCRYPT('SamplePass09!', @encryption_key), 'Trello account', '2026-07-15 12:00:00'),
   (2, 10, AES_ENCRYPT('SamplePass10!', @encryption_key), 'School account', '2026-08-20 12:00:00');
-  
