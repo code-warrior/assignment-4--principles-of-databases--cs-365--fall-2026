@@ -1,5 +1,8 @@
 *
 
+!.github/
+!.pre-commit-config.yaml
+
 !README.md
 !.gitignore
 !.editorconfig
