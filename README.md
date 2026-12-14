@@ -55,6 +55,7 @@ Additionally…
 * Clone this repo into your `htdocs` folder if you’re a Windows user, or the `Sites` folder if you’re a Mac user. Don’t rely entirely on PhpStorm’s `localhost` for the development of this project.
 * Note that Windows is usually configured by default to hide extensions, so you’ll need to be careful about a file that has the same extension twice, which would be ignored by this repo. For example, you might think you named your ER model file `er-model.png`, when, in fact, it might actually have been called `er-model.png.png`.
 * You may reuse any the code from our examples repo.
+* `pre-commit` hook has been installed to reject images larger than 1MB. Install `pre-commit` using Homebrew for macOS (`brew install pre-commit`) or winget for Windows (`winget install pre-commit`).
 
 ---
 
