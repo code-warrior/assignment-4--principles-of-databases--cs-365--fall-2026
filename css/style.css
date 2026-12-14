@@ -1,0 +1,544 @@
+
+/*
+ * Assignment 4
+ * Principles of Databases - CS 365
+ * Fall 2026
+ */
+
+/* ==========================================================
+   GENERAL PAGE FORMATTING
+   ========================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #334155;
+  background-color: #f1f5f9;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h2 {
+  color: #173452;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+p {
+  margin-bottom: 15px;
+}
+
+/* ==========================================================
+   PAGE HEADER
+   ========================================================== */
+
+.page-header {
+  background-color: #173452;
+  color: #ffffff;
+  text-align: center;
+  padding: 30px 20px;
+  border-bottom: 4px solid #2563eb;
+}
+
+.page-header h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  font-size: 15px;
+  color: #dce6f2;
+  margin-bottom: 0;
+}
+
+/* ==========================================================
+   MAIN APPLICATION CONTAINER
+   ========================================================== */
+
+.container {
+  width: 95%;
+  max-width: 1600px;
+  margin: 25px auto;
+  flex: 1;
+}
+
+/* ==========================================================
+   TOOLBAR AND CLEAR RESULTS BUTTON
+   ========================================================== */
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.toolbar h2 {
+  margin-bottom: 5px;
+}
+
+.toolbar p {
+  margin-bottom: 0;
+}
+
+.toolbar form {
+  margin: 0;
+}
+
+/* Display the academic demonstration notice. */
+
+.demo-notice {
+  padding: 12px 16px;
+  background-color: #fff8e7;
+  color: #854d0e;
+  border: 1px solid #f5d58b;
+  border-left: 4px solid #ca8a04;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+/* ==========================================================
+   FORM GRID AND FORM CARDS
+   ========================================================== */
+
+/* Display the four database operations in a grid. */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+  margin-bottom: 30px;
+}
+
+/* Format each database operation as a separate card. */
+
+.form-card {
+  background-color: #ffffff;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.form-card h2 {
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.form-card > p {
+  color: #475569;
+  font-size: 14px;
+}
+
+.form-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ==========================================================
+   FORM LABELS AND INPUT FIELDS
+   ========================================================== */
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  color: #334155;
+}
+
+/* Apply consistent formatting to all form controls. */
+
+input:not([type="checkbox"]):not([type="hidden"]),
+select,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1e293b;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+}
+
+/* Highlight the currently selected input field. */
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #93c5fd;
+  outline-offset: 1px;
+  border-color: #2563eb;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #64748b;
+}
+
+/* Allow text areas to expand vertically. */
+
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+select {
+  cursor: pointer;
+}
+
+/* ==========================================================
+   BUTTON FORMATTING
+   ========================================================== */
+
+.button {
+  display: inline-block;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 5px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  line-height: 1.5;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.form-card .button {
+  width: 100%;
+  margin-top: 5px;
+}
+
+/* Search button. */
+
+.search-button {
+  background-color: #2563eb;
+}
+
+.search-button:hover {
+  background-color: #1d4ed8;
+}
+
+/* Insert button. */
+
+.insert-button {
+  background-color: #15803d;
+}
+
+.insert-button:hover {
+  background-color: #166534;
+}
+
+/* Update button. */
+
+.update-button {
+  background-color: #a16207;
+}
+
+.update-button:hover {
+  background-color: #854d0e;
+}
+
+/* Delete button. */
+
+.delete-button {
+  background-color: #b91c1c;
+}
+
+.delete-button:hover {
+  background-color: #991b1b;
+}
+
+/* Prominently display the Clear Results button. */
+
+.clear-button {
+  background-color: #475569;
+  min-width: 160px;
+  padding: 12px 22px;
+}
+
+.clear-button:hover {
+  background-color: #334155;
+}
+
+/* ==========================================================
+   FORM NOTES AND CONFIRMATION CHECKBOXES
+   ========================================================== */
+
+.form-note {
+  padding: 10px 12px;
+  margin: 0;
+  font-size: 13px;
+  color: #475569;
+  background-color: #f8fafc;
+  border-left: 3px solid #94a3b8;
+  border-radius: 4px;
+}
+
+/* Format update and delete confirmation checkboxes. */
+
+.confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: normal;
+  padding: 10px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+}
+
+.confirmation input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin: 3px 0 0;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: #2563eb;
+}
+
+/* ==========================================================
+   OPERATION STATUS MESSAGES
+   ========================================================== */
+
+.message {
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  border: 1px solid transparent;
+  border-left-width: 4px;
+  border-radius: 5px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+/* Successful database operation. */
+
+.message.success {
+  background-color: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+  border-left-color: #15803d;
+}
+
+/* Failed database operation or invalid input. */
+
+.message.error {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border-color: #fca5a5;
+  border-left-color: #b91c1c;
+}
+
+/* No matching records or other informational messages. */
+
+.message.notice {
+  background-color: #e0f2fe;
+  color: #075985;
+  border-color: #7dd3fc;
+  border-left-color: #0284c7;
+}
+
+/* ==========================================================
+   SEARCH RESULTS SECTION
+   ========================================================== */
+
+.results-section {
+  background-color: #ffffff;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  padding: 24px;
+  margin-top: 25px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.results-section h2 {
+  margin-bottom: 18px;
+}
+
+/* Allow wide database tables to scroll horizontally. */
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* ==========================================================
+   HTML RESULTS TABLE
+   ========================================================== */
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background-color: #ffffff;
+}
+
+.results-table th,
+.results-table td {
+  padding: 11px 13px;
+  border: 1px solid #dbe2ea;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Format the table column headings. */
+
+.results-table th {
+  background-color: #173452;
+  color: #ffffff;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* Preserve multiline comments and wrap long values. */
+
+.results-table td {
+  min-width: 80px;
+  max-width: 300px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Alternate row colors for readability. */
+
+.results-table tbody tr:nth-child(even) {
+  background-color: #f1f5f9;
+}
+
+.results-table tbody tr:hover {
+  background-color: #e0f2fe;
+}
+
+/* Format unsuccessful searches displayed in the table. */
+
+.results-table td[colspan] {
+  text-align: center;
+  padding: 20px;
+  color: #475569;
+  font-weight: bold;
+  background-color: #f8fafc;
+}
+
+/* ==========================================================
+   PAGE FOOTER
+   ========================================================== */
+
+.page-footer {
+  background-color: #173452;
+  color: #ffffff;
+  text-align: center;
+  padding: 18px 20px;
+  margin-top: 20px;
+}
+
+.page-footer p {
+  font-size: 13px;
+  margin: 0;
+}
+
+/* ==========================================================
+   RESPONSIVE PAGE FORMATTING
+   ========================================================== */
+
+/* Display forms in one column on smaller screens. */
+
+@media (max-width: 800px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .container {
+    width: 94%;
+  }
+
+  .page-header h1 {
+    font-size: 27px;
+  }
+
+  .form-card,
+  .results-section {
+    padding: 18px;
+  }
+}
+
+/* Adjust formatting for mobile devices. */
+
+@media (max-width: 480px) {
+  .page-header {
+    padding: 22px 15px;
+  }
+
+  .page-header h1 {
+    font-size: 23px;
+  }
+
+  .page-header p {
+    font-size: 13px;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .clear-button {
+    width: 100%;
+  }
+
+  .form-card,
+  .results-section {
+    padding: 15px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  .results-table {
+    font-size: 13px;
+  }
+
+  .results-table th,
+  .results-table td {
+    padding: 8px 10px;
+  }
+}
+
+/* Respect reduced-motion accessibility preferences. */
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}
