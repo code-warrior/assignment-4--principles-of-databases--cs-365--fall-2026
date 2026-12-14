@@ -1,0 +1,216 @@
+/* Website background and font */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #eef0fc;
+  font-family: "Trebuchet MS", sans-serif;
+  color: #39316e;
+}
+
+input, button, select, textarea {
+  font-family: inherit;
+}
+
+/* Blue and purple gradient header */
+header {
+  background: linear-gradient(135deg, #456bd5, #8553c6);
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+  box-shadow: 0 4px 15px #00000015;
+}
+
+header h1 {
+  font-size: 36px;
+  margin: 0;
+}
+
+header p {
+  color: #e1dafa;
+  margin-bottom: 0;
+}
+
+/* Main website layout */
+main {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* White rounded sections */
+section {
+  background-color: white;
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 15px #39316e10;
+}
+
+h2 {
+  color: #5145a5;
+  margin-top: 0;
+}
+
+/* Input fields and dropdown menus */
+input, select, textarea {
+  font-family: inherit;
+  font-size: 15px;
+  padding: 12px;
+  border: 1px solid #d4c9ed;
+  border-radius: 8px;
+  background-color: #faf9ff;
+  color: #39316e;
+  width: 100%;
+  outline: none;
+}
+
+/* Highlight selected input fields */
+input:focus, select:focus, textarea:focus {
+  border-color: #8553c6;
+  box-shadow: 0 0 5px #8553c640;
+}
+
+/* Form labels */
+label {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* Organize account forms */
+form[method="POST"] {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 15px;
+  align-items: center;
+}
+
+/* Organize search form */
+form[method="GET"] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Button design */
+button, .clear-button {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  background-color: #456bd5;
+  color: white;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+/* Clear results button */
+.clear-button {
+  background-color: #e1dafa;
+  color: #39316e;
+}
+
+/* Add account button */
+button[name="insert"] {
+  background-color: #8553c6;
+}
+
+/* Delete account button */
+button[name="delete"] {
+  background-color: #c94b76;
+}
+
+/* Button positioning */
+form[method="POST"] button {
+  grid-column: 1 / -1;
+  justify-self: end;
+}
+
+/* Button hover effect */
+button:hover, .clear-button:hover {
+  filter: brightness(0.9);
+  transform: translateY(-2px);
+}
+
+/* Search results table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 14px;
+}
+
+/* Table headings */
+th {
+  background-color: #8553c6;
+  color: white;
+  padding: 15px;
+  text-align: left;
+}
+
+/* Table cells */
+td {
+  padding: 12px;
+  border-bottom: 1px solid #e1dafa;
+  overflow-wrap: anywhere;
+}
+
+/* Alternating row colors */
+tr:nth-child(even) {
+  background-color: #faf9ff;
+}
+
+tr:nth-child(odd) {
+  background-color: #eee9fc;
+}
+
+/* Highlight rows when hovering */
+tr:hover td {
+  background-color: #e1dafa;
+}
+
+/* Prevent the table from overflowing */
+section {
+  overflow-x: auto;
+}
+
+/* Account status messages */
+section > p {
+  background-color: #eee9fc;
+  color: #5145a5;
+  padding: 12px;
+  border-left: 4px solid #8553c6;
+  border-radius: 6px;
+}
+
+/* Comment box */
+textarea {
+  resize: vertical;
+}
+
+/* Responsive layout for smaller screens */
+@media (max-width: 600px) {
+  form[method="POST"] {
+      grid-template-columns: 1fr;
+  }
+
+  form[method="GET"] {
+      flex-wrap: wrap;
+  }
+
+  form[method="POST"] button {
+      width: 100%;
+  }
+
+  header h1 {
+      font-size: 28px;
+  }
+}
