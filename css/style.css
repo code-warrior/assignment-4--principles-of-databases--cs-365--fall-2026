@@ -1,0 +1,112 @@
+body {
+   font-family: Arial, Helvetica, sans-serif;
+   line-height: 1.4;
+   color: #222;
+   background: #f4f6f8;
+   margin: 0;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background: #1f3a5f;
+    color: #fff;
+}
+
+header h1 {
+    margin: 0;
+}
+
+main {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 1rem 2rem 3rem;
+}
+
+section {
+    background: #fff;
+    border: 1px solid #d0d7de;
+    border-radius: 6px;
+    margin-bottom: 1.5rem;
+    padding: 0 1.5rem 1.5rem;
+}
+
+form {
+    display: grid;
+    gap: 0.4rem;
+    max-width: 28rem;
+}
+
+label {
+    font-weight: bold;
+    margin-top: 0.5rem;
+}
+
+input,
+select,
+textarea {
+    font: inherit;
+    padding: 0.4rem;
+    border: 1px solid #8c959f;
+    border-radius: 4px;
+}
+
+button {
+    font: inherit;
+    font-weight: bold;
+    margin-top: 0.75rem;
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: 4px;
+    color: #fff;
+    background: #1f6feb;
+    cursor: pointer;
+}
+
+button.danger {
+    background: #c62828;
+}
+
+header form {
+    display: block;
+}
+
+.clear-button {
+    margin: 0;
+    padding: 0.75rem 1.75rem;
+    font-size: 1.1rem;
+    background: #e8590c;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 0.5rem;
+    text-align: left;
+    border: 1px solid #d0d7de;
+}
+
+th {
+    background: #e7edf3;
+}
+
+.message {
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+}
+
+.message.success {
+    background: #dafbe1;
+    border: 1px solid #2da44e;
+}
+
+.message.error {
+    background: #ffebe9;
+    border: 1px solid #cf222e;
+}
